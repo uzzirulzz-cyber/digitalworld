@@ -1,0 +1,59 @@
+{
+  "id": "/?source=pwa",
+  "name": "Playbeat Digital World",
+  "short_name": "Playbeat",
+  "description": "Premium movies, original series, live sport and live TV. Your World. Your Entertainment.",
+  "start_url": "/?source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["window-controls-overlay", "standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#05080f",
+  "theme_color": "#05080f",
+  "lang": "en",
+  "dir": "ltr",
+  "categories": ["entertainment", "video", "lifestyle"],
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Live TV",
+      "short_name": "Live TV",
+      "description": "Free public live channels",
+      "url": "/live-tv?source=shortcut",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Movies",
+      "short_name": "Movies",
+      "description": "Browse the movie library",
+      "url": "/movies?source=shortcut",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "My watchlist",
+      "short_name": "Watchlist",
+      "description": "Titles you saved",
+      "url": "/watchlist?source=shortcut",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ]
+}
