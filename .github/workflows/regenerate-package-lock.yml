@@ -6,7 +6,7 @@ on:
       - ci/regenerate-npm-lockfile
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   lockfile:
@@ -14,14 +14,20 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          persist-credentials: false
+          persist-credentials: true
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
       - name: Regenerate lockfile
         run: npm install --package-lock-only --ignore-scripts
-      - uses: actions/upload-artifact@v4
-        with:
-          name: regenerated-package-lock
-          path: package-lock.json
-          retention-days: 7
+      - name: Commit regenerated lockfile
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add package-lock.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: regenerate package lockfile"
+            git push
+          else
+            echo "Package lockfile already matches the manifest."
+          fi
