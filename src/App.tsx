@@ -11,6 +11,7 @@ import MoviesPage from "./pages/MoviesPage";
 import SeriesPage from "./pages/SeriesPage";
 import SportsPage from "./pages/SportsPage";
 import LiveTVPage from "./pages/LiveTVPage";
+import ExclusiveBroadcastPage from "./pages/ExclusiveBroadcastPage";
 import WatchPage from "./pages/WatchPage";
 import DetailPage from "./pages/DetailPage";
 import PlansPage from "./pages/PlansPage";
@@ -43,6 +44,7 @@ export default function App() {
               <Route path="/series" element={<SeriesPage />} />
               <Route path="/sports" element={<SportsPage />} />
               <Route path="/live-tv" element={<LiveTVPage />} />
+              <Route path="/live-tv/exclusive" element={<ExclusiveBroadcastPage />} />
               <Route path="/watch/:kind/:id" element={<WatchPage />} />
               <Route path="/movie/:id" element={<DetailPage />} />
               <Route path="/series/:id" element={<DetailPage />} />

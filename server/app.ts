@@ -16,6 +16,7 @@ import { stripeWebhookHandler, subscriptionRouter } from "./routes/subscriptions
 import { supportRouter } from "./routes/support.js";
 import { userRouter } from "./routes/user.js";
 import { ApiError, errorHandler } from "./lib/http.js";
+import { getExclusiveBroadcastConfig } from "./lib/exclusiveBroadcast.js";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 
@@ -62,6 +63,10 @@ export function createApp() {
   app.get("/api/health", (_req, res) => {
     const connected = mongoose.connection.readyState === 1;
     res.status(connected ? 200 : 503).json({ status: connected ? "ok" : "database_unavailable", database: connected });
+  });
+  app.get("/api/exclusive-broadcast", (_req, res) => {
+    res.set("Cache-Control", "no-store");
+    res.json(getExclusiveBroadcastConfig());
   });
   app.use("/api/auth", authRouter);
   app.use("/api", catalogRouter);
